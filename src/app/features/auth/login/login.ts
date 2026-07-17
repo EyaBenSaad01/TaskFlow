@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Auth } from '../../../core/services/auth';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -13,6 +15,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 })
 export class Login {
 
+
   loginForm = new FormGroup({
 
     email: new FormControl(''),
@@ -22,10 +25,44 @@ export class Login {
   });
 
 
+  constructor(
+    private auth: Auth,
+    private router: Router
+  ) {}
+
+
   submit() {
 
-    console.log(this.loginForm.value);
+  const email = this.loginForm.value.email!;
+  const password = this.loginForm.value.password!;
 
-  }
+  console.log("Sending:", email, password);
+
+  this.auth.login(email, password)
+    .subscribe((users: any[]) => {
+
+      console.log("Server response:", users);
+
+      if (users.length > 0) {
+
+        console.log("Login successful");
+
+        localStorage.setItem(
+          'token',
+          'fake-jwt-token'
+        );
+
+        this.router.navigate(['/dashboard']);
+
+      } else {
+
+        console.log("Invalid credentials");
+
+      }
+
+    });
+
+}
+
 
 }
