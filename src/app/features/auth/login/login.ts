@@ -1,9 +1,31 @@
 import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+
 
 @Component({
   selector: 'app-login',
-  imports: [],
+  standalone: true,
+  imports: [
+    ReactiveFormsModule
+  ],
   templateUrl: './login.html',
-  styleUrl: './login.scss',
+  styleUrl: './login.scss'
 })
-export class Login {}
+export class Login {
+
+  loginForm = new FormGroup({
+
+    email: new FormControl(''),
+
+    password: new FormControl('')
+
+  });
+
+
+  submit() {
+
+    console.log(this.loginForm.value);
+
+  }
+
+}
