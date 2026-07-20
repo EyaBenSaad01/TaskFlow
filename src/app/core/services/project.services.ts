@@ -48,5 +48,8 @@ export class ProjectService {
     );
 
   }
+  logout() {
+  localStorage.removeItem('token');
+}
 
 }
