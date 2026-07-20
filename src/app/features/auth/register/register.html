@@ -1,1 +1,31 @@
-<p>register works!</p>
+<div class="signup-container">
+
+<h1>Create Account</h1>
+
+<form (ngSubmit)="register()">
+<div class="input-container">
+<input 
+type="text"
+placeholder="Name"
+[(ngModel)]="user.name"
+name="name">
+
+<input 
+type="email"
+placeholder="Email"
+[(ngModel)]="user.email"
+name="email">
+
+<input 
+type="password"
+placeholder="Password"
+[(ngModel)]="user.password"
+name="password">
+
+<button type="submit">
+  Sign Up
+</button>
+</div>
+</form>
+
+</div>

@@ -22,8 +22,8 @@ h1 {
 
   text-align: center;
 
-  margin-bottom: 35px;
-
+  margin-bottom:50px;
+margin-top:100px;
   font-size: 45px;
 
   font-weight: 800;
@@ -101,15 +101,26 @@ input {
     width: 250px;
     padding: 10px;
     border-radius: 8px;
-    
+    margin-bottom: 20px;
     display:inline;
+    margin-top:70px;
+    margin-left:69px;
 }
 #password{
     width: 250px;
     padding: 10px;
     border-radius: 8px;
-    
+    margin-left:69px;
     display:inline;
+    margin-top:10px;
+}
+
+.input-container {
+  width:400px;
+  height:400px;
+  background-color:white;
+  margin-left:600px;
+  border-radius: 25px;
 }
 
 
@@ -127,8 +138,8 @@ input:focus {
 
 button {
 
-  margin-top: 10px;
-
+  margin-top: 15px;
+    margin-left: 120px;
   height: 45px;
 
   border: none;
@@ -142,12 +153,12 @@ button {
   font-size: 16px;
 
   font-weight: 600;
-
+width:50px;
   cursor: pointer;
-
+    margin-top: 20px;
   transition: 0.3s;
     width: 250px;
-
+    margin-left:75px;
 }
 
 
@@ -173,20 +184,8 @@ h2 {
   margin-bottom: 20px;
 
 }
-.input-container {
-  display: flex;
-  flex-direction: row;
-  gap: 20px; // space between inputs
-  align-items: center;
-}
 
-.input-container {
-  display: flex;
-  flex-wrap: nowrap;
-}
-parent-div {
-  display: flex;
-}
+
 input {
   width: 200px;
 }
@@ -198,7 +197,7 @@ input {
 
   .login-card{
 
-    width: 90%;
+   
 
     padding: 25px;
 
@@ -211,4 +210,8 @@ input {
 
   }
 
+}
+#b2{
+    
+    margin-top:20px;
 }

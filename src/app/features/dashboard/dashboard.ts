@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card'
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [
+  RouterLink,
   MatCardModule
  
 ],
@@ -14,18 +15,22 @@ import { MatCardModule } from '@angular/material/card'
 export class Dashboard {
 
   stats = [
-    {
-      title: 'Projects',
-      value: 5
-    },
-    {
-      title: 'Tasks',
-      value: 24
-    },
-    {
-      title: 'Completed',
-      value: 12
-    }
-  ];
+  {
+    title: 'Projects',
+    value: 5,
+    route: '/projects'
+  },
+  {
+    title: 'Tasks',
+    value: 12,
+    route: '/tasks'
+  },
+  {
+    title: 'Completed',
+    value: 8,
+    route: '/tasks'
+  }
+];
+  
 
 }

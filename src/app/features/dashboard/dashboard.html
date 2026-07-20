@@ -8,7 +8,10 @@
 
 @for (stat of stats; track stat.title) {
 
-  <mat-card>
+  <mat-card
+  [routerLink]="stat.route"
+    class="dashboard-card">
+  
 
     <mat-card-title>
       {{ stat.title }}

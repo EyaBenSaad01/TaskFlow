@@ -5,6 +5,12 @@
       "name": "Aya",
       "email": "aya@test.com",
       "password": "test"
+    },
+    {
+      "name": "eya",
+      "email": "ayabensaad797@gmail.com",
+      "password": "123456",
+      "id": "y0nNcJxBAVM"
     }
   ],
   "projects": [
