@@ -1,0 +1,56 @@
+.sidebar {
+
+  width: 230px;
+  min-height: calc(100vh - 70px);
+
+  background: white;
+
+  padding: 25px 15px;
+
+  box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+
+}
+
+
+.menu {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+}
+
+
+a {
+
+  text-decoration: none;
+
+  color: #333;
+
+  padding: 12px 15px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+}
+
+.active {
+background: #cf076b;
+
+  color: white;
+}
+a:hover {
+
+  background: #f0f2ff;
+
+}
+.layout-container {
+  display: flex;
+}
+
+main {
+  flex: 1;
+  padding: 30px;
+}
