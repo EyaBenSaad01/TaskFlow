@@ -1,1 +1,27 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+
+  <h1>
+    Welcome to TaskFlow 🚀
+  </h1>
+
+  <div class="cards">
+
+@for (stat of stats; track stat.title) {
+
+  <mat-card>
+
+    <mat-card-title>
+      {{ stat.title }}
+    </mat-card-title>
+
+    <mat-card-content>
+      {{ stat.value }}
+    </mat-card-content>
+
+  </mat-card>
+
+}
+
+  </div>
+
+</div>

@@ -1,10 +1,37 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Aya",
       "email": "aya@test.com",
       "password": "test"
     }
-  ]
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "name": "TaskFlow",
+      "description": "Project management application",
+      "status": "In Progress"
+    },
+    {
+      "id": "2",
+      "name": "Portfolio",
+      "description": "Personal developer portfolio",
+      "status": "Completed"
+    },
+    {
+      "name": "angular project",
+      "description": "learning frontend",
+      "status": "In Progress",
+      "id": "7f_TpAucsZ4"
+    },
+    {
+      "name": "Test project",
+      "description": "testing",
+      "status": "In Progress",
+      "id": "DbasoyM1WvU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

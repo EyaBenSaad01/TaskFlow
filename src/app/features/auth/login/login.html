@@ -4,22 +4,24 @@
 <form [formGroup]="loginForm" 
       (ngSubmit)="submit()">
 
-
-<input 
+<div class="input-container">
+<div>
+<input id="email"
 type="email"
 placeholder="Email"
 formControlName="email">
+</div>
 
-
-<input 
+<div>
+<input id="password"
 type="password"
 placeholder="Password"
 formControlName="password">
-
+</div>
 
 <button type="submit">
 Login
 </button>
-
+</div>
 
 </form>

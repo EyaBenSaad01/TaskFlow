@@ -1,1 +1,97 @@
-<p>projects works!</p>
+<h1>Projects</h1>
+
+
+<!-- Create / Edit Project Form -->
+<form
+  [formGroup]="projectForm"
+  (ngSubmit)="addProject()">
+
+
+  <input
+    placeholder="Project name"
+    formControlName="name"
+  >
+
+
+  <input
+    placeholder="Description"
+    formControlName="description"
+  >
+
+
+  <input
+    placeholder="Status"
+    formControlName="status"
+  >
+
+
+  <button type="submit">
+
+    {{ editingProjectId ? 'Update Project' : 'Create Project' }}
+
+  </button>
+
+
+</form>
+
+
+
+<!-- Projects List -->
+<div class="projects-grid">
+
+
+  @for (project of projects; track project.id) {
+
+
+    <mat-card>
+
+
+      <mat-card-header>
+
+        <mat-card-title>
+          {{ project.name }}
+        </mat-card-title>
+
+      </mat-card-header>
+
+
+
+      <mat-card-content>
+
+
+        <p>
+          {{ project.description }}
+        </p>
+
+
+        <p>
+          Status: {{ project.status }}
+        </p>
+
+
+        <button
+          (click)="editProject(project)">
+
+          Edit
+
+        </button>
+
+
+        <button
+          (click)="deleteProject(project.id!)">
+
+          Delete
+
+        </button>
+
+
+      </mat-card-content>
+
+
+    </mat-card>
+
+
+  }
+
+
+</div>

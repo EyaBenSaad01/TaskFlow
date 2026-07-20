@@ -1,9 +1,31 @@
 import { Component } from '@angular/core';
+import { MatCardModule } from '@angular/material/card'
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  standalone: true,
+  imports: [
+  MatCardModule
+ 
+],
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.scss',
+  styleUrl: './dashboard.scss'
 })
-export class Dashboard {}
+export class Dashboard {
+
+  stats = [
+    {
+      title: 'Projects',
+      value: 5
+    },
+    {
+      title: 'Tasks',
+      value: 24
+    },
+    {
+      title: 'Completed',
+      value: 12
+    }
+  ];
+
+}
