@@ -1,4 +1,4 @@
-.page {
+.projects-page {
 
   min-height: 100vh;
 
@@ -34,15 +34,29 @@ h1 {
 
   text-shadow:
     2px 2px 0 #ffd1e8,
-    4px 4px 10px rgba(255,105,180,0.3);
+    4px 4px 10px rgba(255, 105, 180, 0.3);
 
 }
 
 
 
-/* Form card */
+h2 {
 
-.form-card {
+  margin-bottom: 20px;
+
+  color: #ff69b4;
+
+  font-weight: 700;
+
+  text-align: center;
+
+}
+
+
+
+/* Form Card */
+
+.project-form-card {
 
   width: 700px;
 
@@ -52,23 +66,25 @@ h1 {
 
   border-radius: 25px;
 
-  box-shadow: 0 10px 30px rgba(255,105,180,0.15);
+  background: white;
 
-  margin-bottom: 70px; /* space between form and projects */
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+
+  margin-bottom: 60px;
 
 }
 
 
 
-/* Form layout */
+/* Form */
 
 form {
 
   display: flex;
 
-  align-items: center;
-
   justify-content: center;
+
+  align-items: center;
 
   gap: 20px;
 
@@ -82,11 +98,11 @@ form {
 
 input {
 
-  width: 160px;
+  width: 170px;
 
-  height: 35px;
+  height: 40px;
 
-  padding: 8px 15px;
+  padding: 0 15px;
 
   border-radius: 20px;
 
@@ -96,7 +112,7 @@ input {
 
   font-size: 14px;
 
-  transition: 0.3s;
+  transition: .3s;
 
 }
 
@@ -106,7 +122,7 @@ input:focus {
 
   border-color: #ff69b4;
 
-  box-shadow: 0 0 10px rgba(255,105,180,0.3);
+  box-shadow: 0 0 10px rgba(255, 105, 180, .3);
 
 }
 
@@ -116,13 +132,11 @@ input:focus {
 
 button {
 
-  border-radius: 20px;
-
-  padding: 10px 25px;
+  padding: 10px 22px;
 
   border: none;
 
-  cursor: pointer;
+  border-radius: 20px;
 
   background: #ff69b4;
 
@@ -130,7 +144,9 @@ button {
 
   font-weight: 600;
 
-  transition: 0.3s;
+  cursor: pointer;
+
+  transition: .3s;
 
 }
 
@@ -138,54 +154,51 @@ button {
 
 button:hover {
 
-  transform: scale(1.05);
-
   background: #ff4da6;
+
+  transform: scale(1.05);
 
 }
 
 
 
-/* Cards section */
+/* Projects Grid */
 
 .projects-grid {
 
-  width: 90%;
-
-  margin-top: 20px;
+  width: 100%;
 
   display: grid;
 
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(260px, 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 
-  gap: 30px; /* space between cards */
+  gap: 30px;
+
+  margin-top: 20px;
 
 }
 
 
 
-/* Project cards */
+/* Project Card */
 
-mat-card {
+.project-card {
 
   border-radius: 25px;
 
-  padding: 15px;
+  padding: 20px;
 
-  transition: 0.3s;
+  transition: .3s;
 
 }
 
 
 
-mat-card:hover {
+.project-card:hover {
 
   transform: translateY(-8px);
 
-  box-shadow: 0 12px 25px rgba(255,105,180,0.2);
+  box-shadow: 0 12px 25px rgba(255, 105, 180, .2);
 
 }
 
@@ -195,6 +208,8 @@ mat-card-title {
 
   color: #ff69b4;
 
+  font-size: 22px;
+
   font-weight: 700;
 
 }
@@ -203,7 +218,63 @@ mat-card-title {
 
 mat-card-content {
 
+  margin-top: 15px;
+
   color: #555;
+
+}
+
+
+
+.status {
+
+  display: inline-block;
+
+  margin-top: 15px;
+
+  padding: 6px 14px;
+
+  border-radius: 15px;
+
+  background: #ffe4f1;
+
+  color: #ff4da6;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+
+
+/* Card Buttons */
+
+mat-card-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 20px;
+
+}
+
+
+
+/* Empty State */
+
+.empty-state {
+
+  margin-top: 40px;
+
+  text-align: center;
+
+  color: #777;
+
+  font-size: 18px;
 
 }
 
@@ -211,14 +282,14 @@ mat-card-content {
 
 /* Responsive */
 
-@media(max-width:700px) {
+@media (max-width: 700px) {
 
-
-  .page {
+  .projects-page {
 
     padding: 20px;
 
   }
+
 
 
   h1 {
@@ -228,6 +299,7 @@ mat-card-content {
   }
 
 
+
   form {
 
     flex-direction: column;
@@ -235,17 +307,73 @@ mat-card-content {
   }
 
 
+
   input {
 
-    width: 220px;
+    width: 230px;
 
   }
 
 
-  .form-card {
+
+  .project-form-card {
+
+    width: 100%;
 
     margin-bottom: 40px;
 
   }
+
+
+
+  .projects-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+.search-container {
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  margin-bottom: 35px;
+
+}
+
+
+.search-container input {
+
+  width: 420px;
+
+  max-width: 90%;
+
+  height: 40px;
+
+  padding: 0 20px;
+
+  border-radius: 25px;
+
+  border: 2px solid #ffc1dd;
+
+  outline: none;
+
+  font-size: 15px;
+
+  transition: .3s;
+
+}
+
+
+
+.search-container input:focus {
+
+  border-color: #ff69b4;
+
+  box-shadow: 0 0 10px rgba(255,105,180,.3);
 
 }

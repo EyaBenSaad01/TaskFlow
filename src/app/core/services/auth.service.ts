@@ -8,5 +8,8 @@ export class AuthService {
   logout() {
     localStorage.removeItem('token');
   }
+  getCurrentUser() {
+  return JSON.parse(localStorage.getItem('user') || 'null');
+}
 
 }

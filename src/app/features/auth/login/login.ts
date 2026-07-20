@@ -16,7 +16,6 @@ import { RouterLink } from '@angular/router';
 })
 export class Login {
 
-
   loginForm = new FormGroup({
 
     email: new FormControl(''),
@@ -34,36 +33,40 @@ export class Login {
 
   submit() {
 
-  const email = this.loginForm.value.email!;
-  const password = this.loginForm.value.password!;
+    const email = this.loginForm.value.email!;
+    const password = this.loginForm.value.password!;
 
-  console.log("Sending:", email, password);
 
-  this.auth.login(email, password)
-    .subscribe((users: any[]) => {
+    this.auth.login(email, password)
+      .subscribe((users: any[]) => {
 
-      console.log("Server response:", users);
 
-      if (users.length > 0) {
+        if (users.length > 0) {
 
-        console.log("Login successful");
 
-        localStorage.setItem(
-          'token',
-          'fake-jwt-token'
-        );
+          localStorage.setItem(
+            'token',
+            'fake-jwt-token'
+          );
 
-        this.router.navigate(['/dashboard']);
 
-      } else {
+          localStorage.setItem(
+            'user',
+            JSON.stringify(users[0])
+          );
 
-        console.log("Invalid credentials");
 
-      }
+          this.router.navigate(['/dashboard']);
 
-    });
 
-}
+        } else {
 
+          // later replace with a UI error message
+
+        }
+
+      });
+
+  }
 
 }

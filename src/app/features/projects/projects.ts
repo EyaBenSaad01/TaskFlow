@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
 import { ProjectService } from '../../core/services/project.services';
 import { Project } from '../../core/models/project';
@@ -15,9 +14,8 @@ import { Project } from '../../core/models/project';
   imports: [
     MatCardModule,
     MatButtonModule,
-    MatInputModule,
-    MatFormFieldModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss'
@@ -28,6 +26,10 @@ export class Projects implements OnInit {
   projects: Project[] = [];
 
   editingProjectId: string | null = null;
+
+  isLoading = true;
+
+  searchTerm = '';
 
 
 
@@ -57,6 +59,7 @@ export class Projects implements OnInit {
 
 
 
+
   loadProjects() {
 
     this.projectService
@@ -65,28 +68,67 @@ export class Projects implements OnInit {
 
         this.projects = data;
 
+        this.isLoading = false;
+
       });
 
   }
 
 
 
+
+  filteredProjects(): Project[] {
+
+    return this.projects.filter(project =>
+
+      project.name
+        .toLowerCase()
+        .includes(this.searchTerm.toLowerCase())
+
+      ||
+
+      project.description
+        .toLowerCase()
+        .includes(this.searchTerm.toLowerCase())
+
+    );
+
+  }
+
+
+
+
+
   addProject() {
+
+
+    const user = JSON.parse(
+      localStorage.getItem('user') || 'null'
+    );
 
 
     const project: Project = {
 
+
       name: this.projectForm.value.name ?? '',
+
 
       description: this.projectForm.value.description ?? '',
 
-      status: this.projectForm.value.status ?? 'In Progress'
+
+      status: this.projectForm.value.status ?? 'In Progress',
+
+
+      userId: user.id
+
 
     };
 
 
 
-    // UPDATE MODE
+
+
+    // UPDATE
 
     if (this.editingProjectId) {
 
@@ -118,7 +160,8 @@ export class Projects implements OnInit {
 
 
 
-    // CREATE MODE
+
+    // CREATE
 
     else {
 
@@ -145,10 +188,15 @@ export class Projects implements OnInit {
 
 
 
+
+
+
   editProject(project: Project) {
 
 
-    this.editingProjectId = project.id ?? null;
+    this.editingProjectId =
+      project.id ?? null;
+
 
 
     this.projectForm.patchValue({
@@ -167,7 +215,23 @@ export class Projects implements OnInit {
 
 
 
+
+
+
   deleteProject(id: string) {
+
+
+    const confirmed = confirm(
+      'Are you sure you want to delete this project?'
+    );
+
+
+    if (!confirmed) {
+
+      return;
+
+    }
+
 
 
     this.projectService
@@ -189,10 +253,14 @@ export class Projects implements OnInit {
 
 
 
+
+
+
   resetForm() {
 
 
     this.editingProjectId = null;
+
 
 
     this.projectForm.reset({

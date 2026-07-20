@@ -1,5 +1,4 @@
 export interface Project {
-
   id?: string;
 
   name: string;
@@ -8,4 +7,7 @@ export interface Project {
 
   status: string;
 
+  userId: string;
+
 }
+

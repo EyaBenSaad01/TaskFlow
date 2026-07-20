@@ -7,21 +7,21 @@
       "password": "test"
     },
     {
-      "name": "eya",
+      "name": "aya",
       "email": "ayabensaad797@gmail.com",
-      "password": "123456",
+      "password": "hello",
       "id": "y0nNcJxBAVM"
     },
     {
-      "name": "eya",
+      "name": "hellokitty",
       "email": "hellokitty@gmail.com",
       "password": "ayaaya",
       "id": "nVwlQb-N-4Y"
     },
     {
       "name": "eya",
-      "email": "hellokitty@gmail.com",
-      "password": "ayaaya",
+      "email": "eya@gmail.com",
+      "password": "123456",
       "id": "hrxXC-enSOw"
     },
     {
@@ -36,25 +36,29 @@
       "id": "1",
       "name": "TaskFlow",
       "description": "Project management application",
-      "status": "In Progress"
+      "status": "In Progress",
+      "userId": "y0nNcJxBAVM"
     },
     {
       "id": "2",
       "name": "Portfolio",
       "description": "Personal developer portfolio",
-      "status": "Completed"
+      "status": "Completed",
+      "userId": "y0nNcJxBAVM"
     },
     {
       "name": "angular project",
       "description": "learning frontend",
       "status": "In Progress",
-      "id": "7f_TpAucsZ4"
+      "id": "7f_TpAucsZ4",
+      "userId": "y0nNcJxBAVM"
     },
     {
       "name": "Test project",
       "description": "testing",
       "status": "In Progress",
-      "id": "DbasoyM1WvU"
+      "id": "DbasoyM1WvU",
+      "userId": "y0nNcJxBAVM" 
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

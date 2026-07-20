@@ -1,27 +1,42 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Project } from '../models/project';
-
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProjectService {
 
+
   private apiUrl = 'http://localhost:3000/projects';
 
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient
+  ) {}
 
 
-  getProjects() {
 
-    return this.http.get<Project[]>(this.apiUrl);
+  getProjects(): Observable<Project[]> {
+
+
+    const user = JSON.parse(
+      localStorage.getItem('user') || 'null'
+    );
+
+
+    return this.http.get<Project[]>(
+      `${this.apiUrl}?userId=${user.id}`
+    );
 
   }
 
 
-  createProject(project: Project) {
+
+
+  createProject(project: Project): Observable<Project> {
+
 
     return this.http.post<Project>(
       this.apiUrl,
@@ -31,7 +46,13 @@ export class ProjectService {
   }
 
 
-  updateProject(id: string, project: Project) {
+
+
+  updateProject(
+    id: string,
+    project: Project
+  ): Observable<Project> {
+
 
     return this.http.put<Project>(
       `${this.apiUrl}/${id}`,
@@ -41,15 +62,17 @@ export class ProjectService {
   }
 
 
-  deleteProject(id: string) {
 
-    return this.http.delete(
+
+  deleteProject(
+    id: string
+  ): Observable<void> {
+
+
+    return this.http.delete<void>(
       `${this.apiUrl}/${id}`
     );
 
   }
-  logout() {
-  localStorage.removeItem('token');
-}
 
 }
