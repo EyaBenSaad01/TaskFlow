@@ -29,6 +29,12 @@
       "email": "ameni@hhaha.com",
       "password": "hahahah",
       "id": "icQGg8fOH_w"
+    },
+    {
+      "name": "yahya",
+      "email": "zakaria@emna",
+      "password": "emnazakyah",
+      "id": "E92QJa-5pl8"
     }
   ],
   "projects": [
@@ -37,7 +43,7 @@
       "name": "TaskFlow",
       "description": "Project management application",
       "status": "In Progress",
-      "userId": "y0nNcJxBAVM"
+      "userId": "1"
     },
     {
       "id": "2",
@@ -58,7 +64,21 @@
       "description": "testing",
       "status": "In Progress",
       "id": "DbasoyM1WvU",
-      "userId": "y0nNcJxBAVM" 
+      "userId": "y0nNcJxBAVM"
+    },
+    {
+      "name": "hello",
+      "description": "baby",
+      "status": "completed",
+      "userId": "1",
+      "id": "in_P22CODHU"
+    },
+    {
+      "name": "emna yahya zakaria",
+      "description": "ben saad",
+      "status": "In Progress",
+      "userId": "E92QJa-5pl8",
+      "id": "WgtOxwCb12Q"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

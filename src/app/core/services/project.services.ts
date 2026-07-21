@@ -18,20 +18,19 @@ export class ProjectService {
 
 
 
-  getProjects(): Observable<Project[]> {
+ getProjects(): Observable<Project[]> {
 
+  const user = JSON.parse(
+    localStorage.getItem('user') || 'null'
+  );
 
-    const user = JSON.parse(
-      localStorage.getItem('user') || 'null'
-    );
+  console.log("Logged user:", user);
 
+  return this.http.get<Project[]>(
+    `${this.apiUrl}?userId=${user.id}`
+  );
 
-    return this.http.get<Project[]>(
-      `${this.apiUrl}?userId=${user.id}`
-    );
-
-  }
-
+}
 
 
 

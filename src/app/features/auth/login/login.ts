@@ -43,23 +43,21 @@ export class Login {
 
         if (users.length > 0) {
 
-
-          localStorage.setItem(
-            'token',
-            'fake-jwt-token'
-          );
-
-
-          localStorage.setItem(
-            'user',
-            JSON.stringify(users[0])
-          );
+  localStorage.setItem(
+    'token',
+    'fake-jwt-token'
+  );
 
 
-          this.router.navigate(['/dashboard']);
+  localStorage.setItem(
+    'user',
+    JSON.stringify(users[0])
+  );
 
 
-        } else {
+  this.router.navigate(['/dashboard']);
+
+} else {
 
           // later replace with a UI error message
 
