@@ -2,116 +2,167 @@
 
   <h1>Projects</h1>
 
-  <div class="search-container">
 
-  <input
-    type="text"
-    placeholder="🔍 Search projects..."
-    [(ngModel)]="searchTerm"
-  >
+  @if (!showForm) {
 
-</div>
-  <!-- Create / Edit Project -->
-  <div class="project-form-card">
+    <!-- PROJECT LIST VIEW -->
 
-    <h2>
-      {{ editingProjectId ? 'Edit Project' : 'Create Project' }}
-    </h2>
+    <button mat-button (click)="openForm()" id="b5">
+      + Create Project
+    </button>
 
 
-    <form
-      [formGroup]="projectForm"
-      (ngSubmit)="addProject()">
-
+    <div class="search-container">
 
       <input
-        placeholder="Project name"
-        formControlName="name"
+        type="text"
+        placeholder="🔍 Search projects..."
+        [(ngModel)]="searchTerm"
       >
 
-
-      <input
-        placeholder="Description"
-        formControlName="description"
-      >
+    </div>
 
 
-      <input
-        placeholder="Status"
-        formControlName="status"
-      >
+    <h2>Your Projects</h2>
 
 
-      <button type="submit">
-        {{ editingProjectId ? 'Update' : 'Create' }}
-      </button>
+    <div class="projects-grid">
+
+      @for (project of projects; track project.id) {
 
 
-    </form>
-
-  </div>
+        <mat-card class="project-card">
 
 
-
-  <!-- Projects -->
-  <h2>Your Projects</h2>
-
-
-  <div class="projects-grid">
+          <mat-card-title>
+            {{project.name}}
+          </mat-card-title>
 
 
-    @for (project of filteredProjects(); track project.id) {
+          <mat-card-content>
+
+            <p>
+              {{project.description}}
+            </p>
 
 
-      <mat-card class="project-card">
+            <span class="status">
+              {{project.status}}
+            </span>
+
+          </mat-card-content>
 
 
-        <mat-card-title>
-          {{ project.name }}
-        </mat-card-title>
+          <mat-card-actions>
+
+            <button
+              mat-button
+              (click)="editProject(project)">
+              Edit
+            </button>
 
 
-        <mat-card-content>
-
-          <p>
-            {{ project.description }}
-          </p>
-
-
-          <span class="status">
-            {{ project.status }}
-          </span>
+            <button
+              mat-button
+              (click)="deleteProject(project.id!)">
+              Delete
+            </button>
 
 
-        </mat-card-content>
+          </mat-card-actions>
+
+
+        </mat-card>
+
+
+      }
+
+    </div>
+
+
+  }
 
 
 
-        <mat-card-actions>
-
-          <button
-            mat-button
-            (click)="editProject(project)">
-            Edit
-          </button>
+  @else {
 
 
-          <button
-            mat-button
-            (click)="deleteProject(project.id!)">
-            Delete
-          </button>
+    <!-- FORM VIEW -->
 
 
-        </mat-card-actions>
+    <div class="project-form-card">
 
 
-      </mat-card>
+      <h2>
+        {{editingProjectId ? 'Edit Project' : 'Create Project'}}
+      </h2>
 
 
-    }
+
+      <form
+        [formGroup]="projectForm"
+        (ngSubmit)="addProject()">
 
 
-  </div>
+
+        <input
+          placeholder="Project name"
+          formControlName="name"
+        >
+
+
+
+        <input
+          placeholder="Description"
+          formControlName="description"
+        >
+
+
+
+        <mat-form-field>
+
+          <mat-label>Status</mat-label>
+
+          <mat-select formControlName="status">
+
+            @for(status of statuses; track status){
+
+              <mat-option [value]="status">
+                {{status}}
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+
+
+        <button type="submit">
+
+          {{editingProjectId ? 'Update' : 'Create'}}
+
+        </button>
+
+
+
+        <button
+          type="button"
+          (click)="closeForm()">
+
+          Cancel
+
+        </button>
+
+
+      </form>
+
+
+    </div>
+
+
+  }
+
 
 </div>

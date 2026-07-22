@@ -1,1 +1,326 @@
-<p>tasks works!</p>
+<div class="tasks-page">
+
+  <h1>
+    Tasks
+  </h1>
+
+
+  <button
+    id="mb"
+    (click)="openForm()">
+    + Create Task
+  </button>
+
+
+
+  @if(showForm) {
+
+    <form
+      [formGroup]="taskForm"
+      (ngSubmit)="addTask()">
+
+
+      <input
+        placeholder="Task title"
+        formControlName="title">
+
+
+      <input
+        placeholder="Description"
+        formControlName="description">
+
+
+
+      <select formControlName="projectId">
+
+        <option value="">
+          Select project
+        </option>
+
+
+        @for(project of projects; track project.id) {
+
+          <option [value]="project.id">
+
+            {{ project.name }}
+
+          </option>
+
+        }
+
+      </select>
+
+
+
+
+      <select formControlName="status">
+
+        <option value="Todo">
+          Todo
+        </option>
+
+        <option value="In Progress">
+          In Progress
+        </option>
+
+        <option value="Completed">
+          Completed
+        </option>
+
+      </select>
+
+
+
+
+      <select formControlName="priority">
+
+        <option value="Low">
+          Low
+        </option>
+
+        <option value="Medium">
+          Medium
+        </option>
+
+        <option value="High">
+          High
+        </option>
+
+      </select>
+
+
+
+
+      <input
+        type="date"
+        formControlName="dueDate">
+
+
+
+      <button type="submit">
+
+        {{editingTaskId ? 'Update Task' : 'Create Task'}}
+
+      </button>
+
+
+
+      <button
+        type="button"
+        (click)="closeForm()">
+
+        Cancel
+
+      </button>
+
+
+    </form>
+
+  }
+
+
+
+
+  <div class="kanban">
+
+
+
+    <!-- TODO -->
+
+    <div class="column">
+
+
+      <h2>
+        Todo
+      </h2>
+
+
+
+      @for(task of getTasksByStatus('Todo'); track task.id) {
+
+
+        <mat-card>
+
+
+          <mat-card-title class="one">
+
+            {{ task.title }}
+
+          </mat-card-title>
+
+
+
+          <mat-card-content class="two">
+
+
+            <p>
+              {{ task.description }}
+            </p>
+
+
+            <p>
+              Priority: {{ task.priority }}
+            </p>
+
+
+            <button
+              (click)="editTask(task)">
+              Edit
+            </button>
+
+
+            <button
+              (click)="deleteTask(task.id!)">
+              Delete
+            </button>
+
+
+          </mat-card-content>
+
+
+        </mat-card>
+
+
+      }
+
+
+    </div>
+
+
+
+
+
+    <!-- IN PROGRESS -->
+
+    <div class="column">
+
+
+      <h2>
+        In Progress
+      </h2>
+
+
+
+      @for(task of getTasksByStatus('In Progress'); track task.id) {
+
+
+        <mat-card>
+
+
+          <mat-card-title class="one">
+
+            {{ task.title }}
+
+          </mat-card-title>
+
+
+
+          <mat-card-content class="two">
+
+
+            <p>
+              {{ task.description }}
+            </p>
+
+
+            <p>
+              Priority: {{ task.priority }}
+            </p>
+
+
+
+            <button
+              (click)="editTask(task)">
+              Edit
+            </button>
+
+
+            <button
+              (click)="deleteTask(task.id!)">
+              Delete
+            </button>
+
+
+          </mat-card-content>
+
+
+        </mat-card>
+
+
+      }
+
+
+    </div>
+
+
+
+
+
+    <!-- COMPLETED -->
+
+    <div class="column">
+
+
+      <h2>
+        Completed
+      </h2>
+
+
+
+      @for(task of getTasksByStatus('Completed'); track task.id) {
+
+
+        <mat-card>
+
+
+          <mat-card-title class="one">
+
+            {{ task.title }}
+
+          </mat-card-title>
+
+
+
+          <mat-card-content class="two">
+
+
+            <p>
+              {{ task.description }}
+            </p>
+
+
+            <p>
+              Priority: {{ task.priority }}
+            </p>
+
+
+
+            <button
+              (click)="editTask(task)">
+              Edit
+            </button>
+
+
+            <button
+              (click)="deleteTask(task.id!)">
+              Delete
+            </button>
+
+
+          </mat-card-content>
+
+
+        </mat-card>
+
+
+      }
+
+
+    </div>
+
+
+
+  </div>
+
+
+</div>

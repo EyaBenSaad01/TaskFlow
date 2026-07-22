@@ -5,7 +5,7 @@ import { Dashboard } from './features/dashboard/dashboard';
 import { Projects } from './features/projects/projects';
 import { Layout } from './layout/layout';
 import { authGuard } from './core/guards/auth-guard';
-
+import { Tasks } from './features/tasks/tasks';
 export const routes: Routes = [
 
   {
@@ -36,6 +36,11 @@ export const routes: Routes = [
       {
         path: 'projects',
         component: Projects,
+        canActivate: [authGuard]
+      },
+      {
+        path: 'tasks',
+        component: Tasks,
         canActivate: [authGuard]
       }
     ]

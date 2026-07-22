@@ -1,40 +1,10 @@
 {
   "users": [
     {
-      "id": "1",
+      "id": "eya",
       "name": "Aya",
       "email": "aya@test.com",
       "password": "test"
-    },
-    {
-      "name": "aya",
-      "email": "ayabensaad797@gmail.com",
-      "password": "hello",
-      "id": "y0nNcJxBAVM"
-    },
-    {
-      "name": "hellokitty",
-      "email": "hellokitty@gmail.com",
-      "password": "ayaaya",
-      "id": "nVwlQb-N-4Y"
-    },
-    {
-      "name": "eya",
-      "email": "eya@gmail.com",
-      "password": "123456",
-      "id": "hrxXC-enSOw"
-    },
-    {
-      "name": "ameni",
-      "email": "ameni@hhaha.com",
-      "password": "hahahah",
-      "id": "icQGg8fOH_w"
-    },
-    {
-      "name": "yahya",
-      "email": "zakaria@emna",
-      "password": "emnazakyah",
-      "id": "E92QJa-5pl8"
     }
   ],
   "projects": [
@@ -43,42 +13,114 @@
       "name": "TaskFlow",
       "description": "Project management application",
       "status": "In Progress",
-      "userId": "1"
+      "userId": "eya"
     },
     {
-      "id": "2",
-      "name": "Portfolio",
-      "description": "Personal developer portfolio",
-      "status": "Completed",
-      "userId": "y0nNcJxBAVM"
-    },
-    {
-      "name": "angular project",
-      "description": "learning frontend",
+      "name": "helo ",
+      "description": "babes",
       "status": "In Progress",
-      "id": "7f_TpAucsZ4",
-      "userId": "y0nNcJxBAVM"
-    },
-    {
-      "name": "Test project",
-      "description": "testing",
-      "status": "In Progress",
-      "id": "DbasoyM1WvU",
-      "userId": "y0nNcJxBAVM"
-    },
-    {
-      "name": "hello",
-      "description": "baby",
-      "status": "completed",
       "userId": "1",
-      "id": "in_P22CODHU"
+      "id": "9W1RVe6GHFg"
     },
     {
-      "name": "emna yahya zakaria",
-      "description": "ben saad",
+      "name": "eya",
+      "description": "ancnckz",
       "status": "In Progress",
-      "userId": "E92QJa-5pl8",
-      "id": "WgtOxwCb12Q"
+      "userId": "1",
+      "id": "vhVb7z9I9fY"
+    },
+    {
+      "name": "vnhvbhedbh",
+      "description": "bhvbghde",
+      "status": "In Progress",
+      "userId": "1",
+      "id": "iRpmeZ81iec"
+    },
+    {
+      "name": "emna",
+      "description": "basas",
+      "status": "In Progress",
+      "userId": "1",
+      "id": "sd7N13BNK3o"
+    },
+    {
+      "name": "miudefljvd;hbjsd",
+      "description": "hnvhfhnvn bndf",
+      "status": "In Progress",
+      "userId": "eya",
+      "id": "06CP9jIxCQ0"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "learning angular",
+      "description": "doing a new angular project",
+      "status": "Todo",
+      "priority": "Medium",
+      "dueDate": "2026-02-07",
+      "projectId": "",
+      "userId": "",
+      "id": "LCy4Hk-NxsY"
+    },
+    {
+      "title": "lean apis",
+      "description": "learn ho to use api rest",
+      "status": "In Progress",
+      "priority": "Medium",
+      "dueDate": "2026-02-18",
+      "projectId": "7f_TpAucsZ4",
+      "userId": "",
+      "id": "VDR60PHMVBU"
+    },
+    {
+      "title": "learning spanish",
+      "description": "internship aim",
+      "status": "Todo",
+      "priority": "Medium",
+      "dueDate": "",
+      "projectId": "",
+      "userId": "",
+      "id": "j7wR08cb8nY"
+    },
+    {
+      "title": "fix tasks",
+      "description": "fixing the html file of tasks",
+      "status": "In Progress",
+      "priority": "Medium",
+      "dueDate": "2026-07-22",
+      "projectId": "1",
+      "userId": "eya",
+      "id": "SH9t-XxOnPc"
+    },
+    {
+      "title": "heloo",
+      "description": "vhfovd lf",
+      "status": "Todo",
+      "priority": "Medium",
+      "dueDate": "2026-07-22",
+      "projectId": "06CP9jIxCQ0",
+      "userId": "eya",
+      "id": "7laLmRScUzA"
+    },
+    {
+      "title": "fixing style of mat cards",
+      "description": "adding backgrounf color",
+      "status": "In Progress",
+      "priority": "Low",
+      "dueDate": "2026-07-22",
+      "projectId": "06CP9jIxCQ0",
+      "userId": "eya",
+      "id": "QSJhqchmvbo"
+    },
+    {
+      "title": "bhv bk ",
+      "description": "nk bndg",
+      "status": "Completed",
+      "priority": "Medium",
+      "dueDate": "2026-07-22",
+      "projectId": "06CP9jIxCQ0",
+      "userId": "eya",
+      "id": "7oZEAlexJTE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

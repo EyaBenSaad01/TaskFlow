@@ -3,6 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
 
 import { ProjectService } from '../../core/services/project.services';
 import { Project } from '../../core/models/project';
@@ -15,7 +16,8 @@ import { Project } from '../../core/models/project';
     MatCardModule,
     MatButtonModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MatSelectModule
   ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss'
@@ -27,10 +29,17 @@ export class Projects implements OnInit {
 
   editingProjectId: string | null = null;
 
+  showForm = false;
+
   isLoading = true;
 
   searchTerm = '';
 
+  statuses = [
+    'In Progress',
+    'Completed',
+    'Pending'
+  ];
 
 
   projectForm = new FormGroup({
@@ -51,7 +60,7 @@ export class Projects implements OnInit {
 
 
 
-  ngOnInit() {
+  ngOnInit(): void {
 
     this.loadProjects();
 
@@ -59,21 +68,40 @@ export class Projects implements OnInit {
 
 
 
+  loadProjects(): void {
 
-  loadProjects() {
+  this.isLoading = true;
 
-    this.projectService
-      .getProjects()
-      .subscribe(data => {
+  this.projectService
+    .getProjects()
+    .subscribe({
 
-        this.projects = data;
+      next: (data) => {
+
+        console.log("Projects loaded:", data);
+
+        this.projects = [...data];
 
         this.isLoading = false;
 
-      });
+      },
 
-  }
+      error: (error) => {
 
+        console.error(
+          "Error loading projects:",
+          error
+        );
+
+        this.projects = [];
+
+        this.isLoading = false;
+
+      }
+
+    });
+
+}
 
 
 
@@ -83,13 +111,17 @@ export class Projects implements OnInit {
 
       project.name
         .toLowerCase()
-        .includes(this.searchTerm.toLowerCase())
+        .includes(
+          this.searchTerm.toLowerCase()
+        )
 
       ||
 
       project.description
         .toLowerCase()
-        .includes(this.searchTerm.toLowerCase())
+        .includes(
+          this.searchTerm.toLowerCase()
+        )
 
     );
 
@@ -97,9 +129,7 @@ export class Projects implements OnInit {
 
 
 
-
-
-  addProject() {
+  addProject(): void {
 
 
     const user = JSON.parse(
@@ -107,28 +137,42 @@ export class Projects implements OnInit {
     );
 
 
+    if (!user) {
+
+      console.error(
+        "No logged user found"
+      );
+
+      return;
+
+    }
+
+
+
     const project: Project = {
 
 
-      name: this.projectForm.value.name ?? '',
+      name:
+        this.projectForm.value.name ?? '',
 
 
-      description: this.projectForm.value.description ?? '',
+      description:
+        this.projectForm.value.description ?? '',
 
 
-      status: this.projectForm.value.status ?? 'In Progress',
+      status:
+        this.projectForm.value.status ?? 'In Progress',
 
 
-      userId: user.id
+      userId:
+        user.id
 
 
     };
 
 
 
-
-
-    // UPDATE
+    // EDIT
 
     if (this.editingProjectId) {
 
@@ -138,26 +182,19 @@ export class Projects implements OnInit {
           this.editingProjectId,
           project
         )
-        .subscribe(updatedProject => {
+        .subscribe(() => {
 
 
-          const index =
-            this.projects.findIndex(
-              p => p.id === updatedProject.id
-            );
+          this.loadProjects();
 
 
-          this.projects[index] = updatedProject;
-
-
-          this.resetForm();
+          this.closeForm();
 
 
         });
 
 
     }
-
 
 
 
@@ -168,13 +205,13 @@ export class Projects implements OnInit {
 
       this.projectService
         .createProject(project)
-        .subscribe(newProject => {
+        .subscribe(() => {
 
 
-          this.projects.push(newProject);
+          this.loadProjects();
 
 
-          this.resetForm();
+          this.closeForm();
 
 
         });
@@ -188,10 +225,10 @@ export class Projects implements OnInit {
 
 
 
+  editProject(project: Project): void {
 
 
-
-  editProject(project: Project) {
+    this.showForm = true;
 
 
     this.editingProjectId =
@@ -215,15 +252,13 @@ export class Projects implements OnInit {
 
 
 
+  deleteProject(id: string): void {
 
 
-
-  deleteProject(id: string) {
-
-
-    const confirmed = confirm(
-      'Are you sure you want to delete this project?'
-    );
+    const confirmed =
+      confirm(
+        'Are you sure you want to delete this project?'
+      );
 
 
     if (!confirmed) {
@@ -239,10 +274,7 @@ export class Projects implements OnInit {
       .subscribe(() => {
 
 
-        this.projects =
-          this.projects.filter(
-            project => project.id !== id
-          );
+        this.loadProjects();
 
 
       });
@@ -253,14 +285,10 @@ export class Projects implements OnInit {
 
 
 
-
-
-
-  resetForm() {
+  resetForm(): void {
 
 
     this.editingProjectId = null;
-
 
 
     this.projectForm.reset({
@@ -277,4 +305,25 @@ export class Projects implements OnInit {
   }
 
 
+
+
+  openForm(): void {
+
+    this.showForm = true;
+
+  }
+
+
+
+  closeForm(): void {
+
+    this.showForm = false;
+
+    this.resetForm();
+
+  }
+
+showProjects(): void {
+  this.showForm = false;
+}
 }

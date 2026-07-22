@@ -53,17 +53,38 @@ export class Dashboard implements OnInit {
 
   loadProjects(): void {
 
-    this.projectService
-      .getProjects()
-      .subscribe(data => {
+  this.projectService
+    .getProjects()
+    .subscribe({
 
-        this.projects = data;
+      next: (data) => {
 
-        this.stats[0].value = this.projects.length;
+        this.projects = [...data];
 
-      });
+        this.stats = [
+          {
+            title: 'Projects',
+            value: data.length,
+            route: '/projects'
+          },
+          {
+            title: 'Tasks',
+            value: 0,
+            route: '/tasks'
+          }
+        ];
 
-  }
+      },
 
+      error: (error) => {
 
-}
+        console.error(
+          "Dashboard error:",
+          error
+        );
+
+      }
+
+    });
+
+}}
