@@ -10,17 +10,35 @@ placeholder="Name"
 [(ngModel)]="user.name"
 name="name">
 
-<input 
+
+<input
 type="email"
 placeholder="Email"
 [(ngModel)]="user.email"
 name="email">
 
-<input 
+
+@if(emailError){
+
+<p class="error">
+  {{emailError}}
+</p>
+
+}
+<input
 type="password"
 placeholder="Password"
 [(ngModel)]="user.password"
 name="password">
+
+
+@if(passwordError){
+
+<p class="error">
+  {{passwordError}}
+</p>
+
+}
 
 <button type="submit">
   Sign Up
