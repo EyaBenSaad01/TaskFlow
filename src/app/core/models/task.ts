@@ -6,9 +6,9 @@ export interface Task {
 
   description: string;
 
-  status: string;
+  status: 'Todo' | 'In Progress' | 'Done';
 
-  priority: string;
+  priority: 'Low' | 'Medium' | 'High';
 
   dueDate: string;
 

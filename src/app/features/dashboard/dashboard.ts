@@ -111,7 +111,7 @@ loadTasks(): void {
       this.stats[1].value = data.length;
 
       this.stats[2].value =
-        data.filter(task => task.status === 'Completed').length;
+        data.filter(task => task.status === 'Done').length;
 
       this.stats[3].value =
         data.filter(task => task.status === 'In Progress').length;

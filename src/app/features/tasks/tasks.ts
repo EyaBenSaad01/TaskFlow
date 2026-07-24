@@ -2,30 +2,73 @@ import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TaskService } from '../../core/services/task.service';
 import { Task } from '../../core/models/task';
-
+import { CommonModule } from '@angular/common';
 import { ProjectService } from '../../core/services/project.services';
 import { Project } from '../../core/models/project';
-
-
+import { CdkDragDrop, transferArrayItem } from '@angular/cdk/drag-drop';
+ type TaskStatus = 'Todo' | 'In Progress' | 'Done';
 @Component({
   selector: 'app-tasks',
   standalone: true,
   imports: [
     ReactiveFormsModule,
     MatCardModule,
-    MatButtonModule
+    MatButtonModule,
+    DragDropModule,
+    CommonModule,
   ],
   templateUrl: './tasks.html',
   styleUrl: './tasks.scss'
 })
 export class Tasks implements OnInit {
+  tasks: Task[] = [];  
+  
+
+  columns: { title: string; status: TaskStatus }[] = [
+
+  {
+    title: 'Todo',
+    status: 'Todo'
+  },
+
+  {
+    title: 'In Progress',
+    status: 'In Progress'
+  },
+
+  {
+    title: 'Done',
+    status: 'Done'
+  }
+
+];
+
+  drop(
+  event: CdkDragDrop<Task[]>,
+  newStatus: TaskStatus
+): void {
+
+  const task = event.item.data as Task;
+
+  task.status = newStatus;
 
 
-  tasks: Task[] = [];
+  if (task.id) {
 
+    this.taskService
+      .updateTask(task.id, task)
+      .subscribe(() => {
+
+        this.loadTasks();
+
+      });
+
+  }
+
+}
   projects: Project[] = [];
 
   editingTaskId: string | null = null;
@@ -185,11 +228,11 @@ export class Tasks implements OnInit {
 
 
       status:
-        this.taskForm.value.status ?? 'Todo',
+        this.taskForm.value.status as 'Todo' | 'In Progress' | 'Done',
 
 
       priority:
-        this.taskForm.value.priority ?? 'Medium',
+        this.taskForm.value.priority as 'Low' | 'Medium' | 'High',
 
 
       dueDate:

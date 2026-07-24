@@ -6,10 +6,43 @@
 
 }
 
-
+.column {
+  min-height: 400px;
+}
 
 /* Title */
+.priority {
 
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: inline-block;
+
+}
+
+
+.priority.low {
+
+  background: #dcfce7;
+  color: #16a34a;
+
+}
+
+
+.priority.medium {
+
+  background: #ffedd5;
+  color: #ea580c;
+
+}
+
+
+.priority.high {
+
+  background: #fee2e2;
+  color: #dc2626;
+
+}
 h1 {
 
   text-align: center;
@@ -317,6 +350,9 @@ span{
   margin-left: 10px;
   margin-top:50px;
   text-align:center;
+}
+.task-card.high {
+  border-left: 5px solid red;
 }
 /* Responsive */
 

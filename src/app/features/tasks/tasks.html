@@ -41,9 +41,7 @@
         @for(project of projects; track project.id) {
 
           <option [value]="project.id">
-
             {{ project.name }}
-
           </option>
 
         }
@@ -63,8 +61,8 @@
           In Progress
         </option>
 
-        <option value="Completed">
-          Completed
+        <option value="Done">
+          Done
         </option>
 
       </select>
@@ -121,203 +119,109 @@
 
 
 
-  <div class="kanban">
+  <!-- KANBAN -->
 
+  <div class="kanban" cdkDropListGroup>
 
 
-    <!-- TODO -->
+    @for(column of columns; track column.status) {
 
-    <div class="column">
 
+      <div
+        class="column"
+        
+        cdkDropList
+        [cdkDropListData]="getTasksByStatus(column.status)"
+        (cdkDropListDropped)="drop($event, column.status)">
 
-      <h2>
-        Todo
-      </h2>
 
 
+        <h2>
 
-      @for(task of getTasksByStatus('Todo'); track task.id) {
+          {{column.title}}
 
+        </h2>
 
-        <mat-card>
 
 
-          <mat-card-title class="one">
+        @for(task of getTasksByStatus(column.status); track task.id) {
 
-            {{ task.title }}
 
-          </mat-card-title>
+          <mat-card
+            class="task-card"
+            cdkDrag
+            [cdkDragData]="task">
 
 
+            <mat-card-title class="one">
 
-          <mat-card-content class="two">
+              {{task.title}}
 
+            </mat-card-title>
 
-            <p>
-              {{ task.description }}
-            </p>
 
 
-            <p>
-              Priority: {{ task.priority }}
-            </p>
+            <mat-card-content class="two">
 
 
-            <button
-              (click)="editTask(task)">
-              Edit
-            </button>
+              <p>
+                {{task.description}}
+              </p>
 
 
-            <button
-              (click)="deleteTask(task.id!)">
-              Delete
-            </button>
 
+              <p>
+  Priority:
 
-          </mat-card-content>
+  <span
+    class="priority"
+    [ngClass]="task.priority.toLowerCase()">
 
+    {{task.priority}}
 
-        </mat-card>
+  </span>
 
+</p>
 
-      }
 
 
-    </div>
+              <p>
+                Due: {{task.dueDate}}
+              </p>
 
 
 
 
+              <button
+                (click)="editTask(task)">
+                Edit
+              </button>
 
-    <!-- IN PROGRESS -->
 
-    <div class="column">
 
 
-      <h2>
-        In Progress
-      </h2>
+              <button
+                (click)="deleteTask(task.id!)">
+                Delete
+              </button>
 
 
 
-      @for(task of getTasksByStatus('In Progress'); track task.id) {
+            </mat-card-content>
 
 
-        <mat-card>
 
+          </mat-card>
 
-          <mat-card-title class="one">
 
-            {{ task.title }}
+        }
 
-          </mat-card-title>
 
 
+      </div>
 
-          <mat-card-content class="two">
 
-
-            <p>
-              {{ task.description }}
-            </p>
-
-
-            <p>
-              Priority: {{ task.priority }}
-            </p>
-
-
-
-            <button
-              (click)="editTask(task)">
-              Edit
-            </button>
-
-
-            <button
-              (click)="deleteTask(task.id!)">
-              Delete
-            </button>
-
-
-          </mat-card-content>
-
-
-        </mat-card>
-
-
-      }
-
-
-    </div>
-
-
-
-
-
-    <!-- COMPLETED -->
-
-    <div class="column">
-
-
-      <h2>
-        Completed
-      </h2>
-
-
-
-      @for(task of getTasksByStatus('Completed'); track task.id) {
-
-
-        <mat-card>
-
-
-          <mat-card-title class="one">
-
-            {{ task.title }}
-
-          </mat-card-title>
-
-
-
-          <mat-card-content class="two">
-
-
-            <p>
-              {{ task.description }}
-            </p>
-
-
-            <p>
-              Priority: {{ task.priority }}
-            </p>
-
-
-
-            <button
-              (click)="editTask(task)">
-              Edit
-            </button>
-
-
-            <button
-              (click)="deleteTask(task.id!)">
-              Delete
-            </button>
-
-
-          </mat-card-content>
-
-
-        </mat-card>
-
-
-      }
-
-
-    </div>
-
+    }
 
 
   </div>
