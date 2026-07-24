@@ -4,7 +4,7 @@
       "id": "eya",
       "name": "Aya",
       "email": "aya@test.com",
-      "password": "test"
+      "password": "123456"
     },
     {
       "name": "test2",
@@ -13,22 +13,10 @@
       "id": "RotMIeW-pUY"
     },
     {
-      "name": "test2",
-      "email": "aya2@testcom",
-      "password": "ayayay",
-      "id": "kvcnhfso1ls"
-    },
-    {
-      "name": "test2",
-      "email": "test2@test.com",
-      "password": "test",
-      "id": "JMP1Aw7ihx0"
-    },
-    {
-      "name": "fdbht",
-      "email": "grgtft@hfjer.nhfhfh",
-      "password": "tgfggfbfb",
-      "id": "rnZ9uKmy5UQ"
+      "name": "ayaaa12",
+      "email": "new@gmail.com",
+      "password": "hello123",
+      "id": "r15gJUlcjgw"
     }
   ],
   "projects": [
@@ -73,6 +61,34 @@
       "status": "In Progress",
       "userId": "eya",
       "id": "06CP9jIxCQ0"
+    },
+    {
+      "name": "miss",
+      "description": "dnjdc",
+      "status": "In Progress",
+      "userId": "ifV8_PVbX34",
+      "id": "dW2Jkyfuw6Q"
+    },
+    {
+      "name": "hello",
+      "description": "world",
+      "status": "In Progress",
+      "userId": "JMP1Aw7ihx0",
+      "id": "Tpuk_J0FMYE"
+    },
+    {
+      "name": "my name",
+      "description": "baébes",
+      "status": "Completed",
+      "userId": "r15gJUlcjgw",
+      "id": "RoNufNuiQEE"
+    },
+    {
+      "name": "bdnhhc,c,",
+      "description": ",cc,,c,c",
+      "status": "In Progress",
+      "userId": "r15gJUlcjgw",
+      "id": "gah2DoiACeY"
     }
   ],
   "tasks": [
@@ -145,6 +161,16 @@
       "projectId": "06CP9jIxCQ0",
       "userId": "eya",
       "id": "7oZEAlexJTE"
+    },
+    {
+      "title": "jvikej",
+      "description": ",,b,b, ",
+      "status": "Todo",
+      "priority": "Medium",
+      "dueDate": "2026-07-23",
+      "projectId": "Tpuk_J0FMYE",
+      "userId": "JMP1Aw7ihx0",
+      "id": "natuer0J4Kw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -4,7 +4,8 @@ import { RouterLink } from '@angular/router';
 
 import { ProjectService } from '../../core/services/project.services';
 import { Project } from '../../core/models/project';
-
+import { TaskService } from '../../core/services/task.service';
+import { Task } from '../../core/models/task';
 
 @Component({
   selector: 'app-dashboard',
@@ -20,25 +21,36 @@ export class Dashboard implements OnInit {
 
 
   projects: Project[] = [];
+  tasks: Task[] = [];   
 
-
-  stats = [
-    {
-      title: 'Projects',
-      value: 0,
-      route: '/projects'
-    },
-    {
-      title: 'Tasks',
-      value: 0,
-      route: '/tasks'
-    }
-  ];
+ stats = [
+  {
+    title: 'Projects',
+    value: 0,
+    route: '/projects'
+  },
+  {
+    title: 'Tasks',
+    value: 0,
+    route: '/tasks'
+  },
+  {
+    title: 'Completed',
+    value: 0,
+    route: '/tasks'
+  },
+  {
+    title: 'In Progress',
+    value: 0,
+    route: '/tasks'
+  }
+];
 
 
 
   constructor(
-    private projectService: ProjectService
+    private projectService: ProjectService,
+    private taskService: TaskService
   ) {}
 
 
@@ -87,4 +99,24 @@ export class Dashboard implements OnInit {
 
     });
 
-}}
+}
+loadTasks(): void {
+
+  this.taskService
+    .getTasks()
+    .subscribe(data => {
+
+      this.tasks = data;
+
+      this.stats[1].value = data.length;
+
+      this.stats[2].value =
+        data.filter(task => task.status === 'Completed').length;
+
+      this.stats[3].value =
+        data.filter(task => task.status === 'In Progress').length;
+
+    });
+
+}
+}

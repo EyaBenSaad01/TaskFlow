@@ -85,7 +85,7 @@ h1 {
 /* Form */
 
 form {
-
+background-color:#e6b9cf;
   width: 800px;
 
   max-width: 95%;
@@ -181,6 +181,7 @@ form button:hover {
   grid-template-columns: repeat(3,1fr);
 
   gap: 25px;
+  
 
 }
 
@@ -225,7 +226,8 @@ mat-card {
   border-radius: 20px;
 
   transition: .3s;
-   background-color: #ffc1dd;
+   
+  background-color:#e6b9cf
 
 }
 
@@ -255,6 +257,8 @@ mat-card-content {
   font-style:sans-serif;
   color: #555;
   font-size: 16px;
+  
+
 }
 
 

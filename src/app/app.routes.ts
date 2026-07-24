@@ -42,7 +42,13 @@ export const routes: Routes = [
         path: 'tasks',
         component: Tasks,
         canActivate: [authGuard]
-      }
+      },
+      {
+  path: 'profile',
+  loadComponent: () =>
+    import('./features/profile/profile')
+    .then(m => m.Profile)
+}
     ]
   }
 

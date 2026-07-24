@@ -1,14 +1,9 @@
-.page {
+.dashboard {
 
   min-height: 100vh;
 
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
   padding: 40px;
+  
 
 }
 
@@ -42,9 +37,11 @@ h1 {
 
 /* Cards container */
 
-.stats-container {
+.cards {
 
   width: 90%;
+
+  margin: auto;
 
   display: grid;
 
@@ -54,9 +51,7 @@ h1 {
   );
 
   gap: 30px;
-
-  margin-bottom: 50px;
-
+  
 }
 
 
@@ -64,21 +59,22 @@ h1 {
 /* Cards */
 
 mat-card {
-  width:33%;
+
+  width:100%;
+
   border-radius: 25px;
-  margin-left:500px;
-  margin-bottom:20px;
+
   padding: 25px;
-  
+
   min-height: 150px;
 
   text-align: center;
 
-  transition: 0.3s;
+  transition: .3s;
 
   box-shadow:
-    0 8px 20px rgba(255,105,180,0.15);
-
+    0 8px 20px rgba(255,105,180,.15);
+background-color:#e6b9cf
 }
 
 
@@ -163,7 +159,7 @@ mat-card-title {
 
 @media(max-width:700px){
 
-  .page {
+  .dashboard {
 
     padding: 20px;
 

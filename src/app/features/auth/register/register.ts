@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
+import { Project } from '../../../core/models/project';
 @Component({
  selector: 'app-register',
  standalone: true,
@@ -13,6 +14,7 @@ import { Router } from '@angular/router';
  styleUrl:'./register.scss'
 })
 export class Register {
+projects: Project[] = [];
 
 emailError = '';
 passwordError = '';
@@ -25,7 +27,7 @@ passwordError = '';
 
   constructor(
     private http: HttpClient,
-    private router: Router
+    private router: Router,
   ) {}
 
 
