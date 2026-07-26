@@ -43,3 +43,6 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 git branh
+
+# what is the .gitignore doing on github? it shouldn't be there 
+.gitignore
