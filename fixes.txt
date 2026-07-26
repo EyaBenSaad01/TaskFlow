@@ -1,0 +1,22 @@
+first absolute postioning needs fixing 
+second colors and layout are bad especially in light mode 
+third seperate top nav from side nav don't let it seem like a continous thing 
+fourth side nav shouldn't stop all of a suddon it should keep going til the end of the screen not the end of the layout 
+fifth you have 2 welcomes and 2 logo in the same page f dahsboard 
+sixth in the profile tab password should'n be exposed like that add smth like email verification (you're learning either way learn these useful things)
+seventh settings doesn't work and idk chmch t7ot feha 
+8th you can add projects ll sidenav as a quick access thing if you want w zid it fills out the side nav better 
+9th habt settings to the end of the sidenav it looks better trust me 
+10th i created a task and it didn't work 
+11th hovering over smth in light mode makes it white and unreadable 
+12th honestly overwhelming pink everything makes me wanna get out asap
+13th add error handeling and catching and don't let anything be exposed on the console kima bekri one error msg exposed the password 
+14th inspire from this and try to impliment the design https://dribbble.com/search/tasks-web-app
+15th the codebase yesr de5la b3adhha you have 2 auth folders in seperate places you dashboard in features instead of layout also features folder should only hold typescript code nothing to display just pure behaviour 
+16th you don't have to have a separete html file you can write html inside of typescript it's better and much more organized
+17th gitignore shouldn't be on github you should put gitignore inside gitignore od5l chouf hani zedtou eni w 5alitlk comment
+
+
+don't take this badely babe ik that you're hard coding everything on your own but 9a3d nwajh fik bch ta3ml 7aja mezyena worth putting on the cv bch ma t5ali 7ad y9alel mn 5edmtk
+
+
