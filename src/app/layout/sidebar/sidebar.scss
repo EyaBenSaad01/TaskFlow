@@ -10,8 +10,33 @@
   box-shadow: 2px 0 10px rgba(0,0,0,0.08);
   background-color:#e6b9cf
 }
+span{
+  margin-bottom: 5px;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #555;
+  
+  transition: 0.3s;
+}
 
+.sidebar-item img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
 
+.sidebar-item:hover {
+  background: #fce4ec;
+}
+
+.sidebar-item.active {
+  background: #f8bbd0;
+}
 .menu {
 
   display: flex;
@@ -53,4 +78,27 @@ a:hover {
 main {
   flex: 1;
   padding: 30px;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;   // puts icon and text on the same vertical level
+  gap: 12px;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+
+.sidebar-item img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  display: block;
+  margin-top:10px;
+}
+
+.sidebar-item span {
+  line-height: 1;
+}
+span{
+  font-weight:bold;
+  margin-bottom: 5px;
 }

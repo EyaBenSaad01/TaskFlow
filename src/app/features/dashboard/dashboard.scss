@@ -3,13 +3,12 @@
   min-height: 100vh;
 
   padding: 40px;
-  
 
 }
 
 
 
-/* Dashboard title */
+/* Dashboard title + icon */
 
 h1 {
 
@@ -35,6 +34,32 @@ h1 {
 
 
 
+.brand-title {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 15px;
+
+}
+
+
+
+.brand-title img {
+
+  width: 100px;
+
+  height: 120px;
+
+  object-fit: contain;
+
+}
+
+
+
 /* Cards container */
 
 .cards {
@@ -51,16 +76,16 @@ h1 {
   );
 
   gap: 30px;
-  
+
 }
 
 
 
-/* Cards */
+/* Dashboard cards */
 
-mat-card {
+.dashboard-card {
 
-  width:100%;
+  width: 100%;
 
   border-radius: 25px;
 
@@ -74,12 +99,14 @@ mat-card {
 
   box-shadow:
     0 8px 20px rgba(255,105,180,.15);
-background-color:#e6b9cf
+
+  background-color: #e6b9cf;
+
 }
 
 
 
-mat-card:hover {
+.dashboard-card:hover {
 
   transform: translateY(-8px);
 
@@ -90,7 +117,7 @@ mat-card:hover {
 
 
 
-/* Card title */
+/* Card titles */
 
 mat-card-title {
 
@@ -106,7 +133,7 @@ mat-card-title {
 
 
 
-/* Numbers */
+/* Card numbers */
 
 .stat-number {
 
@@ -122,10 +149,7 @@ mat-card-title {
 
 }
 
-.container {
-  width: 400px;
-  margin: 0 auto;
-}
+
 
 /* Other dashboard sections */
 
@@ -169,6 +193,15 @@ mat-card-title {
   h1 {
 
     font-size: 35px;
+
+  }
+
+
+  .brand-title img {
+
+    width: 45px;
+
+    height: 45px;
 
   }
 
