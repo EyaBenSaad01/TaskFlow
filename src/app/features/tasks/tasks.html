@@ -15,104 +15,132 @@
 
   @if(showForm) {
 
-    <form
-      [formGroup]="taskForm"
-      (ngSubmit)="addTask()">
+   <form
+  [formGroup]="taskForm"
+  (ngSubmit)="addTask()">
+
+  <label>
+    Task Title <span class="required">*</span>
+  </label>
+
+  <input
+    placeholder="Enter task title"
+    formControlName="title">
+
+  @if (taskForm.get('title')?.touched && taskForm.get('title')?.hasError('required')) {
+    <small class="error">Task title is required.</small>
+  }
 
 
-      <input
-        placeholder="Task title"
-        formControlName="title">
+  <label>
+    Description <span class="required">*</span>
+  </label>
+
+  <input
+    placeholder="Enter description"
+    formControlName="description">
+
+  @if (taskForm.get('description')?.touched && taskForm.get('description')?.hasError('required')) {
+    <small class="error">Description is required.</small>
+  }
 
 
-      <input
-        placeholder="Description"
-        formControlName="description">
+  <label>
+    Project <span class="required">*</span>
+  </label>
+
+  <select formControlName="projectId">
+
+    <option value="">
+      Select project
+    </option>
+
+    @for(project of projects; track project.id) {
+
+      <option [value]="project.id">
+        {{ project.name }}
+      </option>
+
+    }
+
+  </select>
+
+  @if (taskForm.get('projectId')?.touched && taskForm.get('projectId')?.hasError('required')) {
+    <small class="error">Please select a project.</small>
+  }
 
 
+  <label>
+    Status <span class="required">*</span>
+  </label>
 
-      <select formControlName="projectId">
+  <select formControlName="status">
 
-        <option value="">
-          Select project
-        </option>
+    <option value="Todo">
+      Todo
+    </option>
 
+    <option value="In Progress">
+      In Progress
+    </option>
 
-        @for(project of projects; track project.id) {
+    <option value="Done">
+      Done
+    </option>
 
-          <option [value]="project.id">
-            {{ project.name }}
-          </option>
-
-        }
-
-      </select>
-
-
-
-
-      <select formControlName="status">
-
-        <option value="Todo">
-          Todo
-        </option>
-
-        <option value="In Progress">
-          In Progress
-        </option>
-
-        <option value="Done">
-          Done
-        </option>
-
-      </select>
+  </select>
 
 
+  <label>
+    Priority <span class="required">*</span>
+  </label>
+
+  <select formControlName="priority">
+
+    <option value="Low">
+      Low
+    </option>
+
+    <option value="Medium">
+      Medium
+    </option>
+
+    <option value="High">
+      High
+    </option>
+
+  </select>
 
 
-      <select formControlName="priority">
+  <label>
+    Due Date <span class="required">*</span>
+  </label>
 
-        <option value="Low">
-          Low
-        </option>
+  <input
+    type="date"
+    formControlName="dueDate">
 
-        <option value="Medium">
-          Medium
-        </option>
-
-        <option value="High">
-          High
-        </option>
-
-      </select>
+  @if (taskForm.get('dueDate')?.touched && taskForm.get('dueDate')?.hasError('required')) {
+    <small class="error">Due date is required.</small>
+  }
 
 
+  <button type="submit">
+
+    {{ editingTaskId ? 'Update Task' : 'Create Task' }}
+
+  </button>
 
 
-      <input
-        type="date"
-        formControlName="dueDate">
+  <button
+    type="button"
+    (click)="closeForm()">
 
+    Cancel
 
+  </button>
 
-      <button type="submit">
-
-        {{editingTaskId ? 'Update Task' : 'Create Task'}}
-
-      </button>
-
-
-
-      <button
-        type="button"
-        (click)="closeForm()">
-
-        Cancel
-
-      </button>
-
-
-    </form>
+</form>
 
   }
 

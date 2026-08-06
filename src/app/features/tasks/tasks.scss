@@ -293,7 +293,24 @@ mat-card-content {
   
 
 }
+.required {
+  color: #e53935;
+  font-weight: bold;
+}
 
+.error {
+  color: #e53935;
+  font-size: 12px;
+  margin: 4px 0 10px;
+  display: block;
+}
+
+form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
 
 
 mat-card button {

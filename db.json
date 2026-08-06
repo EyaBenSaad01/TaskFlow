@@ -4,7 +4,7 @@
       "id": "eya",
       "name": "Aya",
       "email": "aya@test.com",
-      "password": "123456"
+      "password": "testest"
     },
     {
       "name": "test2",
@@ -17,6 +17,12 @@
       "email": "new@gmail.com",
       "password": "hello123",
       "id": "r15gJUlcjgw"
+    },
+    {
+      "name": "hdcbgvckds",
+      "email": "hrllo@bvjvbbh.hhgh",
+      "password": "eyaeya",
+      "id": "5NR1Tv1Ctjk"
     }
   ],
   "projects": [
@@ -79,7 +85,7 @@
     {
       "name": "my name",
       "description": "baébes",
-      "status": "Completed",
+      "status": "Done",
       "userId": "r15gJUlcjgw",
       "id": "RoNufNuiQEE"
     },
@@ -96,6 +102,20 @@
       "status": "Pending",
       "userId": "r15gJUlcjgw",
       "id": "9jua7U61KP0"
+    },
+    {
+      "name": "p1",
+      "description": "bvbnn",
+      "status": "In Progress",
+      "userId": "5NR1Tv1Ctjk",
+      "id": "WzWrujId-Bs"
+    },
+    {
+      "name": "olfa",
+      "description": "mama",
+      "status": "In Progress",
+      "userId": "5NR1Tv1Ctjk",
+      "id": "mPq3DTUxkkw"
     }
   ],
   "tasks": [
@@ -132,7 +152,7 @@
     {
       "title": "fix tasks",
       "description": "fixing the html file of tasks",
-      "status": "In Progress",
+      "status": "Done",
       "priority": "Medium",
       "dueDate": "2026-07-22",
       "projectId": "1",
@@ -152,7 +172,7 @@
     {
       "title": "fixing style of mat cards",
       "description": "adding backgrounf color",
-      "status": "In Progress",
+      "status": "Done",
       "priority": "Low",
       "dueDate": "2026-07-22",
       "projectId": "06CP9jIxCQ0",
@@ -162,7 +182,7 @@
     {
       "title": "bhv bk ",
       "description": "nk bndg",
-      "status": "Completed",
+      "status": "Done",
       "priority": "Medium",
       "dueDate": "2026-07-22",
       "projectId": "06CP9jIxCQ0",
@@ -228,6 +248,26 @@
       "projectId": "gah2DoiACeY",
       "userId": "r15gJUlcjgw",
       "id": "F1QECNH8S7A"
+    },
+    {
+      "title": "hello",
+      "description": "b bknnj",
+      "status": "In Progress",
+      "priority": "Medium",
+      "dueDate": "2026-07-29",
+      "projectId": "mPq3DTUxkkw",
+      "userId": "5NR1Tv1Ctjk",
+      "id": "3cHqC_80faE"
+    },
+    {
+      "title": "yghjrgtk,nkj",
+      "description": "fnk,vekl,r",
+      "status": "In Progress",
+      "priority": "High",
+      "dueDate": "2026-08-07",
+      "projectId": "mPq3DTUxkkw",
+      "userId": "5NR1Tv1Ctjk",
+      "id": "7vzz3wovoLo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

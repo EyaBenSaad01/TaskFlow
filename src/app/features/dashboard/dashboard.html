@@ -13,7 +13,7 @@
   
   <div class="cards">
 
-    @for (stat of stats; track stat.title) {
+    @for (stat of stats(); track stat.title) {
 
       <mat-card
         [routerLink]="stat.route"

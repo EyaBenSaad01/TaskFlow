@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Auth } from '../../../core/services/auth';
-import { Router } from '@angular/router';
-import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -16,6 +15,8 @@ import { RouterLink } from '@angular/router';
 })
 export class Login {
 
+  errorMessage = '';
+
   loginForm = new FormGroup({
 
     email: new FormControl(''),
@@ -26,40 +27,42 @@ export class Login {
 
 
   constructor(
-    private auth: Auth,
+    private auth: AuthService,
     private router: Router
   ) {}
 
 
-  submit() {
+  submit(): void {
 
     const email = this.loginForm.value.email!;
     const password = this.loginForm.value.password!;
 
+    this.errorMessage = '';
 
     this.auth.login(email, password)
-      .subscribe((users: any[]) => {
+      .subscribe({
 
+        next: (users: any[]) => {
 
-        if (users.length > 0) {
+          if (users.length > 0) {
 
-  localStorage.setItem(
-    'token',
-    'fake-jwt-token'
-  );
+            this.auth.saveUser(users[0]);
 
+            this.router.navigate(['/dashboard']);
 
-  localStorage.setItem(
-    'user',
-    JSON.stringify(users[0])
-  );
+          } else {
 
+            this.errorMessage = 'Incorrect email or password';
 
-  this.router.navigate(['/dashboard']);
+          }
 
-} else {
+        },
 
-          // later replace with a UI error message
+        error: (error) => {
+
+          console.error('Login error:', error);
+
+          this.errorMessage = 'Something went wrong. Try again.';
 
         }
 

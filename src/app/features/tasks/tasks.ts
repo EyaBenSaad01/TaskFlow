@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
+import { ReactiveFormsModule, FormControl, FormGroup, Validators} from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { DragDropModule } from '@angular/cdk/drag-drop';
@@ -8,8 +8,8 @@ import { Task } from '../../core/models/task';
 import { CommonModule } from '@angular/common';
 import { ProjectService } from '../../core/services/project.services';
 import { Project } from '../../core/models/project';
-import { CdkDragDrop, transferArrayItem } from '@angular/cdk/drag-drop';
- type TaskStatus = 'Todo' | 'In Progress' | 'Done';
+import { CdkDragDrop, transferArrayItem } from '@angular/cdk/drag-drop'; 
+type TaskStatus = 'Todo' | 'In Progress' | 'Done';
 @Component({
   selector: 'app-tasks',
   standalone: true,
@@ -79,19 +79,32 @@ export class Tasks implements OnInit {
 
   taskForm = new FormGroup({
 
-    title: new FormControl(''),
+  title: new FormControl('', [
+    Validators.required,
+    Validators.minLength(3)
+  ]),
 
-    description: new FormControl(''),
+  description: new FormControl('', [
+    Validators.required
+  ]),
 
-    projectId: new FormControl(''),
+  projectId: new FormControl('', [
+    Validators.required
+  ]),
 
-    status: new FormControl('Todo'),
+  status: new FormControl('Todo', [
+    Validators.required
+  ]),
 
-    priority: new FormControl('Medium'),
+  priority: new FormControl('Medium', [
+    Validators.required
+  ]),
 
-    dueDate: new FormControl('')
+  dueDate: new FormControl('', [
+    Validators.required
+  ])
 
-  });
+});
 
 
 
@@ -197,7 +210,13 @@ export class Tasks implements OnInit {
 
 
   addTask(): void {
+    if (this.taskForm.invalid) {
 
+  this.taskForm.markAllAsTouched();
+
+  return;
+
+}
 
     const user = JSON.parse(
       localStorage.getItem('user') || 'null'

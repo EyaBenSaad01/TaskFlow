@@ -9,8 +9,7 @@ import { Observable } from 'rxjs';
 export class ProjectService {
 
 
-  private apiUrl = 'http://localhost:3000/projects';
-
+ private apiUrl = 'http://localhost:8080/api/projects';
 
   constructor(
     private http: HttpClient
@@ -18,25 +17,20 @@ export class ProjectService {
 
 
 
-getProjects(): Observable<Project[]> {
+/*getProjects(): Observable<Project[]> {
 
   const user = JSON.parse(
     localStorage.getItem('user') || 'null'
   );
-
-  console.log("USER ID:", user.id);
-
-  console.log(
-    "URL:",
-    `${this.apiUrl}?userId=${user.id}`
-  );
-
   return this.http.get<Project[]>(
     `${this.apiUrl}?userId=${user.id}`
   );
 
-}
+}*/
 
+getProjects(): Observable<Project[]> {
+  return this.http.get<Project[]>(this.apiUrl);
+}
 
 
   createProject(project: Project): Observable<Project> {

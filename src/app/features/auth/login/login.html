@@ -18,13 +18,18 @@ type="password"
 placeholder="Password"
 formControlName="password">
 </div>
-
+@if (errorMessage) {
+  <p class="error-message">
+    {{ errorMessage }}
+  </p>
+}
 <button type="submit">
 Login
 </button>
 <button id="b2" routerLink="/register">
   Sign Up
 </button>
+
 </div>
 
 
