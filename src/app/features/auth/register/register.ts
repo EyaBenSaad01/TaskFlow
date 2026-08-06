@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
     FormsModule
   ],
   templateUrl: './register.html',
-  styleUrl: './register.scss'
+  styleUrls: ['./register.scss']
 })
 export class Register {
 

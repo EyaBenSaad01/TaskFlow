@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
@@ -13,6 +14,7 @@ import { Project } from '../../core/models/project';
   selector: 'app-projects',
   standalone: true,
   imports: [
+    CommonModule,
     MatCardModule,
     MatButtonModule,
     ReactiveFormsModule,
@@ -20,14 +22,14 @@ import { Project } from '../../core/models/project';
     MatSelectModule
   ],
   templateUrl: './projects.html',
-  styleUrl: './projects.scss'
+  styleUrls: ['./projects.scss']
 })
 export class Projects implements OnInit {
 
 
   projects: Project[] = [];
 
-  editingProjectId: string | null = null;
+  editingProjectId: number | null = null;
 
   showForm = false;
 
@@ -129,98 +131,114 @@ export class Projects implements OnInit {
 
 
 
-  addProject(): void {
+ addProject(): void {
+
+  const user = JSON.parse(
+    localStorage.getItem('user') || 'null'
+  );
 
 
-    const user = JSON.parse(
-      localStorage.getItem('user') || 'null'
-    );
+  if (!user) {
+
+    console.error("No logged user found");
+
+    return;
+
+  }
 
 
-    if (!user) {
+  const project: Project = {
 
-      console.error(
-        "No logged user found"
-      );
-
-      return;
-
-    }
+    name:
+      this.projectForm.value.name ?? '',
 
 
-
-    const project: Project = {
-
-
-      name:
-        this.projectForm.value.name ?? '',
+    description:
+      this.projectForm.value.description ?? '',
 
 
-      description:
-        this.projectForm.value.description ?? '',
+    status:
+      this.projectForm.value.status ?? 'In Progress',
 
 
-      status:
-        this.projectForm.value.status ?? 'In Progress',
+    userId:
+      Number(user.id)
+
+  };
 
 
-      userId:
-        user.id
-
-
-    };
+  console.log("Project being sent:", project);
 
 
 
-    // EDIT
+  // EDIT
 
-    if (this.editingProjectId) {
+  if (this.editingProjectId !== null) {
 
 
-      this.projectService
-        .updateProject(
-          this.editingProjectId,
-          project
-        )
-        .subscribe(() => {
+    this.projectService
+      .updateProject(
+        this.editingProjectId,
+        project
+      )
+      .subscribe({
 
+        next: () => {
 
           this.loadProjects();
 
-
           this.closeForm();
 
+        },
 
-        });
+        error: (error) => {
 
+          console.error(
+            "Error updating project:",
+            error
+          );
 
-    }
+        }
 
-
-
-    // CREATE
-
-    else {
-
-
-      this.projectService
-        .createProject(project)
-        .subscribe(() => {
-
-
-          this.loadProjects();
-
-
-          this.closeForm();
-
-
-        });
-
-
-    }
+      });
 
 
   }
+
+
+
+  // CREATE
+
+  else {
+
+
+    this.projectService
+      .createProject(project)
+      .subscribe({
+
+        next: () => {
+
+          this.loadProjects();
+
+          this.closeForm();
+
+        },
+
+        error: (error) => {
+
+          console.error(
+            "Error creating project:",
+            error
+          );
+
+        }
+
+      });
+
+
+  }
+
+}
 
 
 
@@ -252,7 +270,7 @@ export class Projects implements OnInit {
 
 
 
-  deleteProject(id: string): void {
+  deleteProject(id: number): void {
 
 
     const confirmed =

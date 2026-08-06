@@ -49,5 +49,15 @@ public class UserController {
                 .orElseThrow();
 
     }
+    @PutMapping("/{id}")
+public User updateUser(
+        @PathVariable Long id,
+        @RequestBody User user
+) {
 
+    user.setId(id);
+
+    return userRepository.save(user);
+
+}
 }

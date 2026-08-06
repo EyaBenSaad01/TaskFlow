@@ -10,12 +10,15 @@ import { HttpClient } from '@angular/common/http';
     FormsModule
   ],
   templateUrl: './profile.html',
-  styleUrl: './profile.scss'
+  styleUrls: ['./profile.scss']
 })
 export class Profile implements OnInit {
 
 
-  user:any = null;
+  user: any = null;
+
+  private apiUrl = 'http://localhost:8080/api/users';
+
 
 
   constructor(
@@ -29,29 +32,73 @@ export class Profile implements OnInit {
     this.user = JSON.parse(
       localStorage.getItem('user') || 'null'
     );
-console.log("Profile user:", this.user);
+
+
+    console.log(
+      "Profile user:",
+      this.user
+    );
+
   }
 
 
 
-  updateProfile(){
+  updateProfile(): void {
+
+
+    if (!this.user) {
+
+      console.error(
+        "No user found"
+      );
+
+      return;
+
+    }
+
+
+
+    console.log(
+      "Updating user:",
+      this.user
+    );
+
 
 
     this.http.put(
-      `http://localhost:3000/users/${this.user.id}`,
+      `${this.apiUrl}/${this.user.id}`,
       this.user
     )
-    .subscribe(()=>{
+    .subscribe({
+
+      next: (updatedUser) => {
 
 
-      localStorage.setItem(
-        'user',
-        JSON.stringify(this.user)
-      );
+        localStorage.setItem(
+          'user',
+          JSON.stringify(updatedUser)
+        );
 
-console.log("Updating user:", this.user);
-      alert("Profile updated");
 
+        this.user = updatedUser;
+
+
+        alert(
+          "Profile updated"
+        );
+
+
+      },
+
+
+      error: (error) => {
+
+        console.error(
+          "Error updating profile:",
+          error
+        );
+
+      }
 
     });
 

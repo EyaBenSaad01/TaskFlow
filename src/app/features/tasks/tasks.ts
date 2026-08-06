@@ -21,7 +21,7 @@ type TaskStatus = 'Todo' | 'In Progress' | 'Done';
     CommonModule,
   ],
   templateUrl: './tasks.html',
-  styleUrl: './tasks.scss'
+  styleUrls: ['./tasks.scss']
 })
 export class Tasks implements OnInit {
   tasks: Task[] = [];  

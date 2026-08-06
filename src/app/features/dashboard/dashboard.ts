@@ -18,7 +18,7 @@ interface Stat {
   standalone: true,
   imports: [MatCardModule, RouterLink],
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.scss'
+  styleUrls: ['./dashboard.scss']
 })
 export class Dashboard implements OnInit {
   projects = signal<Project[]>([]);

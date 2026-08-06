@@ -5,7 +5,7 @@ import { Component, OnInit } from '@angular/core';
   selector: 'app-navbar',
   imports: [],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.scss'
+  styleUrls: ['./navbar.scss']
 })
 export class Navbar implements OnInit {
   username="";

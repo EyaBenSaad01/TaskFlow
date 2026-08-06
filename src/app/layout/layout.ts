@@ -11,7 +11,7 @@ import { Sidebar } from './sidebar/sidebar';
     Sidebar
   ],
   templateUrl: './layout.html',
-  styleUrl: './layout.scss'
+  styleUrls: ['./layout.scss']
 })
 export class Layout {
 

@@ -24,8 +24,8 @@ public class Task {
 
     private LocalDate dueDate;
 
-    private String projectId;
+    private Long projectId;
 
-    private String userId;
+    private Long userId;
 
 }
