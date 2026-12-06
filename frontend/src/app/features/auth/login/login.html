@@ -1,0 +1,36 @@
+<h1>Login</h1>
+
+
+<form [formGroup]="loginForm" 
+      (ngSubmit)="submit()">
+
+<div class="input-container">
+<div>
+<input id="email"
+type="email"
+placeholder="Email"
+formControlName="email">
+</div>
+
+<div>
+<input id="password"
+type="password"
+placeholder="Password"
+formControlName="password">
+</div>
+@if (errorMessage) {
+  <p class="error-message">
+    {{ errorMessage }}
+  </p>
+}
+<button type="submit">
+Login
+</button>
+<button id="b2" routerLink="/register">
+  Sign Up
+</button>
+
+</div>
+
+
+</form>

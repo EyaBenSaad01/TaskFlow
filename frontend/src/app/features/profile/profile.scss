@@ -1,0 +1,87 @@
+.profile-page {
+
+  padding: 30px;
+
+
+  h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ff69b4;
+    font-size: 40px;
+    font-weight: 800;
+    font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+  }
+
+
+
+  .profile-form-card {
+    margin-left: 370px;
+    width: 450px;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    background: white;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+
+
+    form {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 15px;
+
+
+      label {
+
+        font-weight: 600;
+
+      }
+
+
+
+      input {
+
+        padding: 12px;
+
+        border-radius: 8px;
+
+        border: 1px solid #ccc;
+
+        font-size: 15px;
+
+      }
+
+
+
+      button {
+
+        margin-top: 15px;
+
+        padding: 12px;
+
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        border: none;
+        background: #ff69b4;
+        font-size: 16px;
+        color: white;
+        font-weight: 600;
+
+      }
+
+
+    }
+
+
+  }
+
+
+}

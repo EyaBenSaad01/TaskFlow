@@ -1,0 +1,383 @@
+.projects-page {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  padding: 40px;
+
+}
+
+
+
+/* Title */
+
+h1 {
+
+  text-align: center;
+
+  margin-bottom: 35px;
+
+  font-size: 45px;
+
+  font-weight: 800;
+
+  color: #ff69b4;
+
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+
+  letter-spacing: 2px;
+
+  text-shadow:
+    2px 2px 0 #ffd1e8,
+    4px 4px 10px rgba(255, 105, 180, 0.3);
+
+}
+
+
+
+h2 {
+
+  margin-bottom: 20px;
+
+  color: #ff69b4;
+
+  font-weight: 700;
+
+  text-align: center;
+
+}
+
+
+
+/* Form Card */
+
+.project-form-card {
+
+  width: 700px;
+
+  max-width: 90%;
+
+  padding: 30px;
+
+  border-radius: 25px;
+
+  background: white;
+
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+
+  margin-bottom: 60px;
+  background-color:#e6b9cf;
+
+}
+
+
+
+/* Form */
+
+form {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+
+}
+
+
+
+/* Inputs */
+
+input {
+
+  width: 170px;
+
+  height: 40px;
+
+  padding: 0 15px;
+
+  border-radius: 20px;
+
+  border: 2px solid #ffc1dd;
+
+  outline: none;
+
+  font-size: 14px;
+
+  transition: .3s;
+
+}
+
+
+
+input:focus {
+
+  border-color: #ff69b4;
+
+  box-shadow: 0 0 10px rgba(255, 105, 180, .3);
+
+}
+
+#b5{
+  width: 200px;
+}
+
+/* Buttons */
+
+button {
+
+  padding: 10px 22px;
+
+  border: none;
+
+  border-radius: 20px;
+
+  background: #ff69b4;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .3s;
+  margin-bottom: 20px;
+
+}
+
+
+
+button:hover {
+
+  background: #ff4da6;
+
+  transform: scale(1.05);
+
+}
+
+
+
+/* Projects Grid */
+
+.projects-grid {
+
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 30px;
+
+  margin-top: 20px;
+
+}
+
+
+
+/* Project Card */
+
+.project-card {
+
+  border-radius: 25px;
+
+  padding: 20px;
+
+  transition: .3s;
+
+}
+
+
+
+.project-card:hover {
+
+  transform: translateY(-8px);
+
+  box-shadow: 0 12px 25px rgba(255, 105, 180, .2);
+
+}
+
+
+
+mat-card-title {
+
+  color: #ff69b4;
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+}
+
+
+
+mat-card-content {
+
+  margin-top: 15px;
+
+  color: #555;
+
+}
+
+
+
+.status {
+
+  display: inline-block;
+
+  margin-top: 15px;
+
+  padding: 6px 14px;
+
+  border-radius: 15px;
+
+  background: #ffe4f1;
+
+  color: #ff4da6;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+
+
+/* Card Buttons */
+
+mat-card-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 20px;
+
+}
+
+
+
+/* Empty State */
+
+.empty-state {
+
+  margin-top: 40px;
+
+  text-align: center;
+
+  color: #777;
+
+  font-size: 18px;
+
+}
+
+
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+  .projects-page {
+
+    padding: 20px;
+
+  }
+
+
+
+  h1 {
+
+    font-size: 35px;
+
+  }
+
+
+
+  form {
+
+    flex-direction: column;
+
+  }
+
+
+
+  input {
+
+    width: 230px;
+
+  }
+
+
+
+  .project-form-card {
+
+    width: 100%;
+
+    margin-bottom: 40px;
+
+  }
+
+
+
+  .projects-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+.search-container {
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  margin-bottom: 35px;
+
+}
+
+
+.search-container input {
+
+  width: 420px;
+
+  max-width: 90%;
+
+  height: 40px;
+
+  padding: 0 20px;
+
+  border-radius: 25px;
+
+  border: 2px solid #ffc1dd;
+
+  outline: none;
+
+  font-size: 15px;
+
+  transition: .3s;
+
+}
+
+
+
+.search-container input:focus {
+
+  border-color: #ff69b4;
+
+  box-shadow: 0 0 10px rgba(255,105,180,.3);
+
+}
