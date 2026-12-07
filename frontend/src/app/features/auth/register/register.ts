@@ -57,7 +57,7 @@ export class Register {
 
 
     this.http.post(
-      'http://localhost:8080/api/users',
+      '/api/users',
       this.user
     )
     .subscribe({

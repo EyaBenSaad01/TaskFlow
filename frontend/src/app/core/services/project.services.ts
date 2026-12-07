@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class ProjectService {
 
-  private apiUrl = 'http://localhost:8080/api/projects';
+  private apiUrl = '/api/projects';
 
   constructor(private http: HttpClient) {}
 

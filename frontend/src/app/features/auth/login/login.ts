@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
@@ -18,56 +19,39 @@ export class Login {
   errorMessage = '';
 
   loginForm = new FormGroup({
-
     email: new FormControl(''),
-
     password: new FormControl('')
-
   });
-
 
   constructor(
     private auth: AuthService,
     private router: Router
   ) {}
 
-
   submit(): void {
 
-    const email = this.loginForm.value.email!;
-    const password = this.loginForm.value.password!;
+    const email = this.loginForm.value.email ?? '';
+    const password = this.loginForm.value.password ?? '';
 
     this.errorMessage = '';
 
-    this.auth.login(email, password)
-      .subscribe({
+    this.auth.login(email, password).subscribe({
 
-        next: (users: any[]) => {
+      next: (user: any) => {
+        this.auth.saveUser(user);
+        this.router.navigate(['/dashboard']);
+      },
 
-          if (users.length > 0) {
+      error: (error) => {
+        console.error('Login error:', error);
 
-            this.auth.saveUser(users[0]);
-
-            this.router.navigate(['/dashboard']);
-
-          } else {
-
-            this.errorMessage = 'Incorrect email or password';
-
-          }
-
-        },
-
-        error: (error) => {
-
-          console.error('Login error:', error);
-
+        if (error.status === 401) {
+          this.errorMessage = 'Incorrect email or password';
+        } else {
           this.errorMessage = 'Something went wrong. Try again.';
-
         }
+      }
 
-      });
-
+    });
   }
-
 }

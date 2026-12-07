@@ -17,7 +17,7 @@ export class Profile implements OnInit {
 
   user: any = null;
 
-  private apiUrl = 'http://localhost:8080/api/users';
+  private apiUrl = '/api/users';
 
 
 
